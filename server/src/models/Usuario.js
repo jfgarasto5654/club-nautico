@@ -19,6 +19,8 @@ const usuarioSchema = new mongoose.Schema(
     socio: { type: mongoose.ObjectId, ref: 'Socio', default: null },
     empleado: { type: mongoose.ObjectId, ref: 'Empleado', default: null },
     activo: { type: Boolean, default: true },
+    // Al aumentar, dejan de valer todas las sesiones abiertas de la cuenta.
+    versionSesion: { type: Number, default: 0 },
   },
   {
     collection: 'usuarios',

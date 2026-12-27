@@ -1,49 +1,35 @@
-import { useEffect, useState } from 'react';
-
-const SIN_RESPUESTA = { api: false, base: false };
-
-async function consultarSalud(signal) {
-  try {
-    const respuesta = await fetch('/api/salud', { signal });
-    return await respuesta.json();
-  } catch (error) {
-    if (error.name === 'AbortError') return null;
-    // Con la API apagada, Vite responde un error que no es JSON.
-    return SIN_RESPUESTA;
-  }
-}
-
-function Estado({ nombre, conectada }) {
-  return (
-    <li className={conectada ? 'estado estado-ok' : 'estado estado-error'}>
-      <span>{nombre}</span>
-      <strong>{conectada ? 'Conectada' : 'Sin conexión'}</strong>
-    </li>
-  );
-}
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { AREAS } from './areas.js';
+import Area from './components/Area.jsx';
+import CambiarClave from './pages/CambiarClave.jsx';
+import Ingreso from './pages/Ingreso.jsx';
+import NoEncontrada from './pages/NoEncontrada.jsx';
+import Pendiente from './pages/Pendiente.jsx';
+import SesionProvider from './sesion/SesionProvider.jsx';
 
 export default function App() {
-  const [salud, setSalud] = useState(null);
-
-  useEffect(() => {
-    const controlador = new AbortController();
-    consultarSalud(controlador.signal).then((resultado) => {
-      if (resultado) setSalud(resultado);
-    });
-    return () => controlador.abort();
-  }, []);
-
   return (
-    <main>
-      <h1>Club náutico</h1>
-      {salud === null ? (
-        <p>Comprobando la conexión…</p>
-      ) : (
-        <ul>
-          <Estado nombre="API" conectada={salud.api} />
-          <Estado nombre="Base de datos" conectada={salud.base} />
-        </ul>
-      )}
-    </main>
+    <BrowserRouter>
+      <SesionProvider>
+        <Routes>
+          <Route path="/" element={<Navigate to="/ingresar" replace />} />
+          <Route path="/ingresar" element={<Ingreso />} />
+          {Object.entries(AREAS).map(([rol, area]) => (
+            <Route key={rol} path={area.ruta} element={<Area rol={rol} />}>
+              <Route index element={<Navigate to={area.pestanas[0].ruta} replace />} />
+              {area.pestanas.map(({ ruta, nombre, Pagina, etapa }) => (
+                <Route
+                  key={ruta}
+                  path={ruta}
+                  element={Pagina ? <Pagina /> : <Pendiente nombre={nombre} etapa={etapa} />}
+                />
+              ))}
+              <Route path="clave" element={<CambiarClave />} />
+            </Route>
+          ))}
+          <Route path="*" element={<NoEncontrada />} />
+        </Routes>
+      </SesionProvider>
+    </BrowserRouter>
   );
 }

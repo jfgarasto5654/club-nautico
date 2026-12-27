@@ -34,7 +34,7 @@ Hacen falta dos terminales abiertas en la carpeta del proyecto.
 ```
 cd server
 npm install
-copy .env.example .env
+npm run configurar
 npm run dev
 ```
 
@@ -46,9 +46,9 @@ npm install
 npm run dev
 ```
 
-Abrí <http://localhost:5173>. Si todo está bien, la página dice que la API y la base están conectadas.
+Abrí <http://localhost:5173>. Si todo está bien, aparece la pantalla de ingreso. Las cuentas de prueba están más abajo.
 
-`npm install` y `copy` se hacen solo la primera vez.
+`npm run configurar` prepara el archivo `.env` y se hace una sola vez. `npm install` se repite cuando el proyecto suma paquetes.
 
 ## Datos de prueba
 

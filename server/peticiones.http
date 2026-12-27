@@ -1,2 +1,23 @@
-### Estado de la API (extensión REST Client: tocá "Send Request")
+### Para usar este archivo: extensión REST Client, tocá "Send Request".
+### Después de ingresar, la sesión se recuerda para las peticiones siguientes.
+
+### Estado de la API
 GET http://localhost:4000/api/salud
+
+### Ingresar
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@club.test", "clave": "nautico123" }
+
+### Quién soy
+GET http://localhost:4000/api/auth/me
+
+### Resumen: solo administrador
+GET http://localhost:4000/api/admin/resumen
+
+### Perfil: solo socio. Como administrador tiene que responder 403
+GET http://localhost:4000/api/socio/perfil
+
+### Salir
+POST http://localhost:4000/api/auth/logout

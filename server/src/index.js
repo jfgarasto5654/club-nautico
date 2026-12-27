@@ -1,8 +1,16 @@
 import app from './app.js';
 import { conectarBase } from './config/db.js';
+import { comprobarSecreto } from './config/sesion.js';
 import './models/index.js';
 
 const puerto = process.env.PORT ?? 4000;
+
+try {
+  comprobarSecreto();
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
 
 try {
   await conectarBase(process.env.MONGODB_URI);
