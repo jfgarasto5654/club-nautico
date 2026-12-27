@@ -1,0 +1,2 @@
+### Estado de la API (extensión REST Client: tocá "Send Request")
+GET http://localhost:4000/api/salud

@@ -1,0 +1,58 @@
+:root {
+  --fondo: #f3f6f8;
+  --superficie: #ffffff;
+  --texto: #12283a;
+  --borde: #cfdae2;
+  --ok: #17694a;
+  --error: #a5281b;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.estado {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.estado + .estado {
+  border-top: 1px solid var(--borde);
+}
+
+.estado-ok strong {
+  color: var(--ok);
+}
+
+.estado-error strong {
+  color: var(--error);
+}
