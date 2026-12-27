@@ -50,6 +50,34 @@ Abrí <http://localhost:5173>. Si todo está bien, la página dice que la API y 
 
 `npm install` y `copy` se hacen solo la primera vez.
 
+## Datos de prueba
+
+Desde la carpeta `server`:
+
+```
+npm run datos
+```
+
+**Borra todo lo que haya en la base local** y la vuelve a cargar con socios, barcos, amarres, zonas y empleados inventados. Si la base no es local, no hace nada.
+
+Cuentas de prueba, todas con la clave `nautico123`:
+
+| Rol | Correo |
+|---|---|
+| Administrador | `admin@club.test` |
+| Socio | `ana@club.test`, `bruno@club.test` |
+| Empleado | `elena@club.test`, `fabian@club.test` |
+
+## Pruebas
+
+Desde la carpeta `server`:
+
+```
+npm test
+```
+
+Usan una base aparte, `club_nautico_test`, que se borra al terminar.
+
 ## Carpetas
 
 - `server`: la API (Express y Mongoose)

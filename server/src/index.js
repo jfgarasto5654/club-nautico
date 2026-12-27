@@ -1,5 +1,6 @@
 import app from './app.js';
 import { conectarBase } from './config/db.js';
+import './models/index.js';
 
 const puerto = process.env.PORT ?? 4000;
 

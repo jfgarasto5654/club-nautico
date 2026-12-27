@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch --env-file=.env src/index.js",
-    "start": "node --env-file=.env src/index.js"
+    "start": "node --env-file=.env src/index.js",
+    "datos": "node --env-file=.env src/scripts/cargarDatos.js",
+    "test": "node --env-file=.env --test"
   },
   "engines": {
     "node": ">=22.12.0"
