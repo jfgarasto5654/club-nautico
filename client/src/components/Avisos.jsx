@@ -1,4 +1,5 @@
 import { useSesion } from '../sesion/SesionContext.js';
+import Suelta from './Suelta.jsx';
 
 export function Aviso({ tipo = 'error', children }) {
   return (
@@ -11,12 +12,11 @@ export function Aviso({ tipo = 'error', children }) {
 export function SinConexion() {
   const { error, reintentar } = useSesion();
   return (
-    <main className="ancho contenido">
-      <h1>Sin conexión</h1>
+    <Suelta titulo="Sin conexión">
       <Aviso>{error}</Aviso>
       <button type="button" className="boton" onClick={reintentar}>
         Volver a intentar
       </button>
-    </main>
+    </Suelta>
   );
 }

@@ -1,8 +1,10 @@
 export class ErrorApi extends Error {
-  constructor(mensaje, estado) {
+  constructor(mensaje, estado, campos) {
     super(mensaje);
     this.name = 'ErrorApi';
     this.estado = estado;
+    // Un mensaje por cada dato con error, cuando la API los informa.
+    this.campos = campos;
   }
 }
 
@@ -26,7 +28,7 @@ export async function api(ruta, { metodo = 'GET', datos, signal } = {}) {
   // Con la API apagada, Vite responde un error que no es JSON.
   const cuerpo = await respuesta.json().catch(() => null);
   if (!respuesta.ok || cuerpo === null) {
-    throw new ErrorApi(cuerpo?.mensaje ?? SIN_SERVIDOR, respuesta.status);
+    throw new ErrorApi(cuerpo?.mensaje ?? SIN_SERVIDOR, respuesta.status, cuerpo?.campos);
   }
   return cuerpo;
 }

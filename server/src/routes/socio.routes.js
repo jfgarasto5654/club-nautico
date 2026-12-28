@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { verPerfil, verPlano } from '../controllers/socio.controller.js';
 import { requiereRol, requiereSesion } from '../middlewares/acceso.js';
 
 const router = Router();
@@ -6,9 +7,7 @@ const router = Router();
 // Protege todas las rutas de este archivo.
 router.use(requiereSesion, requiereRol('socio'));
 
-// El socio sale de la sesión, nunca de la dirección: nadie puede pedir los datos de otro.
-router.get('/perfil', (req, res) => {
-  res.json(req.usuario.socio);
-});
+router.get('/perfil', verPerfil);
+router.get('/plano', verPlano);
 
 export default router;

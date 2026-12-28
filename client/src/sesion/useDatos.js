@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { useSesion } from './SesionContext.js';
 
 // Pide datos a la API al abrir una pantalla. Si la sesión venció, vuelve al ingreso.
+// recargar los pide de nuevo y deja los anteriores a la vista mientras llegan.
 export function useDatos(ruta) {
   const { reintentar } = useSesion();
   const [estado, setEstado] = useState({ datos: null, error: null });
+  const [vuelta, setVuelta] = useState(0);
 
   useEffect(() => {
     const controlador = new AbortController();
@@ -20,7 +22,8 @@ export function useDatos(ruta) {
     return () => controlador.abort();
     // reintentar cambia con cada render del proveedor y no debe repetir el pedido.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ruta]);
+  }, [ruta, vuelta]);
 
-  return estado;
+  const recargar = useCallback(() => setVuelta((actual) => actual + 1), []);
+  return { ...estado, recargar };
 }

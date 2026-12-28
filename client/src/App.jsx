@@ -5,6 +5,7 @@ import CambiarClave from './pages/CambiarClave.jsx';
 import Ingreso from './pages/Ingreso.jsx';
 import NoEncontrada from './pages/NoEncontrada.jsx';
 import Pendiente from './pages/Pendiente.jsx';
+import Portada from './pages/Portada.jsx';
 import SesionProvider from './sesion/SesionProvider.jsx';
 
 export default function App() {
@@ -12,12 +13,12 @@ export default function App() {
     <BrowserRouter>
       <SesionProvider>
         <Routes>
-          <Route path="/" element={<Navigate to="/ingresar" replace />} />
+          <Route path="/" element={<Portada />} />
           <Route path="/ingresar" element={<Ingreso />} />
           {Object.entries(AREAS).map(([rol, area]) => (
             <Route key={rol} path={area.ruta} element={<Area rol={rol} />}>
-              <Route index element={<Navigate to={area.pestanas[0].ruta} replace />} />
-              {area.pestanas.map(({ ruta, nombre, Pagina, etapa }) => (
+              <Route index element={<Navigate to={area.secciones[0].ruta} replace />} />
+              {area.secciones.map(({ ruta, nombre, Pagina, etapa }) => (
                 <Route
                   key={ruta}
                   path={ruta}

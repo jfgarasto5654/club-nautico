@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import { AREAS } from '../areas.js';
 import { Aviso, SinConexion } from '../components/Avisos.jsx';
-import Bandera from '../components/Bandera.jsx';
+import CampoClave from '../components/CampoClave.jsx';
 import { useSesion } from '../sesion/SesionContext.js';
 
 export default function Ingreso() {
@@ -35,23 +35,16 @@ export default function Ingreso() {
 
   return (
     <div className="ingreso">
-      <div className="driza" aria-hidden="true">
-        {['C', 'L', 'U', 'B'].map((letra) => (
-          <Bandera key={letra} letra={letra} lado={88} />
-        ))}
-      </div>
+      <header className="barra">Club náutico</header>
       <main>
-        <h1>Club náutico</h1>
-        <p>Ingresá con la cuenta que te dio la administración.</p>
+        <h1>Ingresá a tu cuenta</h1>
         <form className="formulario" onSubmit={alEnviar}>
-          <label>
-            Correo
-            <input name="email" type="email" autoComplete="username" required />
-          </label>
-          <label>
-            Clave
-            <input name="clave" type="password" autoComplete="current-password" required />
-          </label>
+          <p>Usá el correo y la clave que te dio la administración.</p>
+          <div className="campo">
+            <label htmlFor="email">Correo</label>
+            <input id="email" name="email" type="email" autoComplete="username" required />
+          </div>
+          <CampoClave etiqueta="Clave" name="clave" autoComplete="current-password" />
           {error && <Aviso>{error}</Aviso>}
           <button type="submit" className="boton" disabled={enviando}>
             {enviando ? 'Ingresando…' : 'Ingresar'}

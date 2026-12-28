@@ -1,7 +1,8 @@
 import { Zona } from '../models/index.js';
 
-export async function verResumen(req, res) {
-  const zonas = await Zona.aggregate([
+// Cada zona con sus medidas, cuántos amarres tiene y cuántos están ocupados.
+const zonasConOcupacion = () =>
+  Zona.aggregate([
     { $sort: { letra: 1 } },
     { $lookup: { from: 'amarres', localField: '_id', foreignField: 'zona', as: 'amarres' } },
     {
@@ -17,10 +18,18 @@ export async function verResumen(req, res) {
       $project: {
         letra: 1,
         tipoBarco: 1,
+        profundidad: 1,
+        anchoAmarres: 1,
         amarres: { $size: '$amarres' },
         ocupados: { $size: '$ocupados' },
       },
     },
   ]);
-  res.json({ zonas });
+
+export async function verResumen(req, res) {
+  res.json({ zonas: await zonasConOcupacion() });
+}
+
+export async function listarZonas(req, res) {
+  res.json(await zonasConOcupacion());
 }

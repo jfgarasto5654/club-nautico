@@ -6,6 +6,7 @@ import empleadoRoutes from './routes/empleado.routes.js';
 import saludRoutes from './routes/salud.routes.js';
 import socioRoutes from './routes/socio.routes.js';
 import { ErrorHttp } from './utils/ErrorHttp.js';
+import { describirErrorDeDatos } from './utils/erroresDeDatos.js';
 
 const app = express();
 
@@ -33,6 +34,11 @@ app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
   if (error instanceof ErrorHttp) {
     return res.status(error.status).json({ mensaje: error.message });
+  }
+  const errorDeDatos = describirErrorDeDatos(error);
+  if (errorDeDatos) {
+    const { status, ...detalle } = errorDeDatos;
+    return res.status(status).json(detalle);
   }
 
   const estado = error.status ?? 500;

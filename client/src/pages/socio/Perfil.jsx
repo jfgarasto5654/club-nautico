@@ -2,13 +2,16 @@ import Ficha from '../../components/Ficha.jsx';
 import { formatoDni, formatoFecha } from '../../formato.js';
 
 const CAMPOS = [
-  ['Nombre', (socio) => socio.nombre],
   ['DNI', (socio) => formatoDni(socio.dni)],
-  ['Dirección', (socio) => socio.direccion],
   ['Teléfono', (socio) => socio.telefono],
-  ['Ingreso al club', (socio) => formatoFecha(socio.fechaIngreso)],
+  ['Dirección', (socio) => socio.direccion],
+  ['En el club desde', (socio) => formatoFecha(socio.fechaIngreso)],
 ];
 
+const anioDeIngreso = (socio) => new Date(socio.fechaIngreso).getUTCFullYear();
+
 export default function PerfilSocio() {
-  return <Ficha titulo="Mi perfil" ruta="/socio/perfil" campos={CAMPOS} />;
+  return (
+    <Ficha titulo="Mi perfil" ruta="/socio/perfil" destacado={anioDeIngreso} campos={CAMPOS} />
+  );
 }

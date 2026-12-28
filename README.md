@@ -82,3 +82,8 @@ Usan una base aparte, `club_nautico_test`, que se borra al terminar.
 
 - `server`: la API (Express y Mongoose)
 - `client`: la web (React con Vite)
+
+## Créditos
+
+- Foto de `client/public/foto-club.jpg`: Nilo Velez, [directorio de fotos de WordPress](https://wordpress.org/photos/photo/257678ba4f/), licencia CC0.
+- Tipografías Barlow y Barlow Condensed: licencia en `client/src/fuentes/LICENCIA.txt`.

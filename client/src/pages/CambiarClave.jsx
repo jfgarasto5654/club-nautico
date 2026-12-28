@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { api } from '../api.js';
 import { Aviso } from '../components/Avisos.jsx';
+import CampoClave from '../components/CampoClave.jsx';
+import Pagina from '../components/Pagina.jsx';
 import { useSesion } from '../sesion/SesionContext.js';
 
 export default function CambiarClave() {
@@ -32,26 +34,26 @@ export default function CambiarClave() {
   }
 
   return (
-    <>
-      <h1>Cambiar clave</h1>
-      <form className="formulario" onSubmit={alEnviar}>
-        <label>
-          Clave actual
-          <input name="actual" type="password" autoComplete="current-password" required />
-        </label>
-        <label>
-          Clave nueva, de 8 caracteres o más
-          <input name="nueva" type="password" autoComplete="new-password" minLength={8} required />
-        </label>
-        <label>
-          Repetí la clave nueva
-          <input name="repetida" type="password" autoComplete="new-password" minLength={8} required />
-        </label>
+    <Pagina titulo="Cambiar clave">
+      <form className="tarjeta formulario angosta" onSubmit={alEnviar}>
+        <CampoClave etiqueta="Clave actual" name="actual" autoComplete="current-password" />
+        <CampoClave
+          etiqueta="Clave nueva, de 8 caracteres o más"
+          name="nueva"
+          autoComplete="new-password"
+          minLength={8}
+        />
+        <CampoClave
+          etiqueta="Repetí la clave nueva"
+          name="repetida"
+          autoComplete="new-password"
+          minLength={8}
+        />
         {resultado && <Aviso tipo={resultado.tipo}>{resultado.mensaje}</Aviso>}
         <button type="submit" className="boton" disabled={enviando}>
           {enviando ? 'Cambiando…' : 'Cambiar clave'}
         </button>
       </form>
-    </>
+    </Pagina>
   );
 }

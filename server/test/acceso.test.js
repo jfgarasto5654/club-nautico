@@ -104,6 +104,51 @@ test('cada rol entra solo a su área', async () => {
   }
 });
 
+test('el socio ve sus barcos y amarres, y nada de los demás', async () => {
+  const socio = await Socio.findOne();
+  const otro = await Socio.create({
+    dni: '30999888', nombre: 'Otro', direccion: 'Calle 9', telefono: '9', fechaIngreso: '2020-01-01',
+  });
+  const zona = await Zona.create({ letra: 'A', tipoBarco: 'velero', profundidad: 3, anchoAmarres: 4 });
+  const amarre = (numero, propietario) =>
+    Amarre.create({ zona, numero, propietario, fechaCompra: propietario && '2021-05-05' });
+  const barco = (nombre, titular, cambios) =>
+    Embarcacion.create({
+      matricula: nombre, nombre, tipo: 'velero', eslora: 9, manga: 3, calado: 1, socio: titular, ...cambios,
+    });
+  const asignar = (embarcacion, destino, cambios) =>
+    AsignacionAmarre.create({ embarcacion, amarre: destino, fechaAsignacion: '2024-01-01', ...cambios });
+
+  const [propio, ajeno, alquilado, libre] = await Promise.all([
+    amarre(1, socio), amarre(2, otro), amarre(3, socio), amarre(4, socio),
+  ]);
+  const [a, b, visita] = await Promise.all([
+    barco('A', socio), barco('B', socio), barco('Visita', otro), barco('C', socio), barco('D', socio, { activo: false }),
+  ]);
+  await asignar(a, libre, { activa: false, fechaFin: '2024-01-01', fechaAsignacion: '2023-01-01' });
+  await asignar(a, propio);
+  await asignar(b, ajeno);
+  await asignar(visita, alquilado);
+
+  const { cuerpo } = await pedir('/socio/perfil', { cookie: await sesionDe('socio@club.test') });
+  assert.equal(cuerpo.nombre, 'Ana');
+  assert.deepEqual(
+    cuerpo.barcos.map(({ nombre, amarre }) => [nombre, amarre?.codigo, Boolean(amarre?.fechaCompra)]),
+    [['A', 'A-1', true], ['B', 'A-2', false], ['C', undefined, false]],
+  );
+  assert.deepEqual(
+    cuerpo.otrosAmarres.map(({ codigo, ocupado }) => [codigo, ocupado]).sort(),
+    [['A-3', true], ['A-4', false]],
+  );
+  assert.ok(!JSON.stringify(cuerpo).includes(otro.id));
+  assert.ok(!JSON.stringify(cuerpo).includes('Visita'));
+
+  const plano = await pedir('/socio/plano', { cookie: await sesionDe('socio@club.test') });
+  assert.deepEqual(plano.cuerpo, {
+    zonas: [{ letra: 'A', tipoBarco: 'velero', amarres: [1, 2, 3, 4] }],
+  });
+});
+
 test('una cuenta dada de baja pierde la sesión en el momento', async () => {
   const cookie = await sesionDe('socio@club.test');
   await Usuario.updateOne({ email: 'socio@club.test' }, { activo: false });

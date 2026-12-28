@@ -1,13 +1,13 @@
 import Ficha from '../../components/Ficha.jsx';
 
 const CAMPOS = [
-  ['Nombre', (empleado) => empleado.nombre],
-  ['Código', (empleado) => empleado.codigo],
   ['Especialidad', (empleado) => empleado.especialidad],
-  ['Dirección', (empleado) => empleado.direccion],
   ['Teléfono', (empleado) => empleado.telefono],
+  ['Dirección', (empleado) => empleado.direccion],
 ];
 
+const codigo = (empleado) => empleado.codigo;
+
 export default function PerfilEmpleado() {
-  return <Ficha titulo="Mi perfil" ruta="/empleado/perfil" campos={CAMPOS} />;
+  return <Ficha titulo="Mi perfil" ruta="/empleado/perfil" destacado={codigo} campos={CAMPOS} />;
 }

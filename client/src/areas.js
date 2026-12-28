@@ -1,40 +1,60 @@
+import {
+  Anchor,
+  ArrowLeftRight,
+  CircleUserRound,
+  House,
+  IdCard,
+  LayoutDashboard,
+  Map,
+  Sailboat,
+  UserRound,
+  UsersRound,
+} from 'lucide-react';
+import Amarres from './pages/admin/Amarres.jsx';
+import Barcos from './pages/admin/Barcos.jsx';
+import Empleados from './pages/admin/Empleados.jsx';
 import InicioAdmin from './pages/admin/Inicio.jsx';
+import Socios from './pages/admin/Socios.jsx';
+import Usuarios from './pages/admin/Usuarios.jsx';
+import Zonas from './pages/admin/Zonas.jsx';
 import PerfilEmpleado from './pages/empleado/Perfil.jsx';
+import InicioSocio from './pages/socio/Inicio.jsx';
 import PerfilSocio from './pages/socio/Perfil.jsx';
 
-// Las pestañas de cada área. Las que no tienen Pagina muestran en qué etapa se construyen.
+// Las secciones de cada área. Las que no tienen Pagina muestran en qué etapa se construyen.
 export const AREAS = {
   socio: {
     ruta: '/socio',
-    titulo: 'Área de socios',
-    pestanas: [
-      { ruta: 'perfil', nombre: 'Mi perfil', Pagina: PerfilSocio },
-      { ruta: 'barcos', nombre: 'Mis barcos', etapa: 6 },
-      { ruta: 'amarres', nombre: 'Mis amarres', etapa: 6 },
-      { ruta: 'zonas', nombre: 'Zonas', etapa: 6 },
+    titulo: 'Socio',
+    secciones: [
+      { ruta: 'inicio', nombre: 'Inicio', Icono: House, Pagina: InicioSocio },
+      { ruta: 'barcos', nombre: 'Mis barcos', Icono: Sailboat, etapa: 6 },
+      { ruta: 'amarres', nombre: 'Mis amarres', Icono: Anchor, etapa: 6 },
+      { ruta: 'zonas', nombre: 'Zonas', Icono: Map, etapa: 6 },
+      { ruta: 'perfil', nombre: 'Mi perfil', Icono: UserRound, Pagina: PerfilSocio },
     ],
   },
   empleado: {
     ruta: '/empleado',
-    titulo: 'Área de empleados',
-    pestanas: [
-      { ruta: 'perfil', nombre: 'Mi perfil', Pagina: PerfilEmpleado },
-      { ruta: 'zonas', nombre: 'Mis zonas', etapa: 6 },
-      { ruta: 'barcos', nombre: 'Barcos a mi cargo', etapa: 6 },
+    titulo: 'Empleado',
+    secciones: [
+      { ruta: 'perfil', nombre: 'Mi perfil', Icono: UserRound, Pagina: PerfilEmpleado },
+      { ruta: 'zonas', nombre: 'Mis zonas', Icono: Map, etapa: 6 },
+      { ruta: 'barcos', nombre: 'Barcos a mi cargo', Icono: Sailboat, etapa: 6 },
     ],
   },
   admin: {
     ruta: '/admin',
     titulo: 'Administración',
-    pestanas: [
-      { ruta: 'inicio', nombre: 'Inicio', Pagina: InicioAdmin },
-      { ruta: 'socios', nombre: 'Socios', etapa: 4 },
-      { ruta: 'barcos', nombre: 'Barcos', etapa: 4 },
-      { ruta: 'zonas', nombre: 'Zonas', etapa: 4 },
-      { ruta: 'amarres', nombre: 'Amarres', etapa: 4 },
-      { ruta: 'empleados', nombre: 'Empleados', etapa: 4 },
-      { ruta: 'asignaciones', nombre: 'Asignaciones', etapa: 5 },
-      { ruta: 'usuarios', nombre: 'Usuarios', etapa: 4 },
+    secciones: [
+      { ruta: 'inicio', nombre: 'Inicio', Icono: LayoutDashboard, Pagina: InicioAdmin },
+      { ruta: 'socios', nombre: 'Socios', Icono: UsersRound, Pagina: Socios },
+      { ruta: 'barcos', nombre: 'Barcos', Icono: Sailboat, Pagina: Barcos },
+      { ruta: 'zonas', nombre: 'Zonas', Icono: Map, Pagina: Zonas },
+      { ruta: 'amarres', nombre: 'Amarres', Icono: Anchor, Pagina: Amarres },
+      { ruta: 'empleados', nombre: 'Empleados', Icono: IdCard, Pagina: Empleados },
+      { ruta: 'asignaciones', nombre: 'Asignaciones', Icono: ArrowLeftRight, etapa: 5 },
+      { ruta: 'usuarios', nombre: 'Usuarios', Icono: CircleUserRound, Pagina: Usuarios },
     ],
   },
 };
