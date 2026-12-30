@@ -9,6 +9,9 @@ const DUPLICADOS = {
   email: 'Ya hay una cuenta con ese correo',
   socio: 'Ese socio ya tiene una cuenta',
   empleado: 'Ese empleado ya tiene una cuenta',
+  zona: 'Ese empleado ya tiene esa zona. Editá los barcos desde la lista.',
+  amarre: 'Ese amarre se acaba de ocupar. Elegí otro.',
+  embarcacion: 'Ese barco acaba de cambiar de amarre. Volvé a abrir la lista.',
 };
 
 // Traduce los errores de Mongoose a un mensaje por campo. Si no es uno de ellos, devuelve null.

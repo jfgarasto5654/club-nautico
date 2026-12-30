@@ -44,7 +44,7 @@ export async function editar(req, res) {
 export async function quitar(req, res) {
   const barco = await buscar(Embarcacion, req.params.id, NO_EXISTE);
   if (await AsignacionAmarre.exists({ embarcacion: barco, activa: true })) {
-    throw new ErrorHttp(409, `${barco.nombre} ocupa un amarre. Liberalo primero.`);
+    throw new ErrorHttp(409, `${barco.nombre} ocupa un amarre. Liberalo primero desde Asignaciones.`);
   }
   barco.activo = false;
   await barco.save();

@@ -9,7 +9,8 @@ export const TIPO_DE_BARCO = {
 };
 export const SOCIO = { tipo: 'lista', ruta: '/admin/socios', opcion: persona };
 export const SOCIO_SIN_CUENTA = { ...SOCIO, opcion: sinCuenta };
-export const EMPLEADO_SIN_CUENTA = { tipo: 'lista', ruta: '/admin/empleados', opcion: sinCuenta };
+export const EMPLEADO = { tipo: 'lista', ruta: '/admin/empleados', opcion: persona };
+export const EMPLEADO_SIN_CUENTA = { ...EMPLEADO, opcion: sinCuenta };
 export const ZONA = {
   tipo: 'lista',
   ruta: '/admin/zonas',

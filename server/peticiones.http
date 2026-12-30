@@ -16,6 +16,12 @@ GET http://localhost:4000/api/auth/me
 ### Resumen: solo administrador
 GET http://localhost:4000/api/admin/resumen
 
+### Dónde está cada barco, su historial y quién lo atiende: solo administrador
+GET http://localhost:4000/api/admin/asignaciones-amarre
+
+### Zonas y barcos a cargo de cada empleado: solo administrador
+GET http://localhost:4000/api/admin/asignaciones-empleado
+
 ### Perfil: solo socio. Como administrador tiene que responder 403
 GET http://localhost:4000/api/socio/perfil
 

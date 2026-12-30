@@ -11,6 +11,7 @@ import {
   UsersRound,
 } from 'lucide-react';
 import Amarres from './pages/admin/Amarres.jsx';
+import Asignaciones from './pages/admin/Asignaciones.jsx';
 import Barcos from './pages/admin/Barcos.jsx';
 import Empleados from './pages/admin/Empleados.jsx';
 import InicioAdmin from './pages/admin/Inicio.jsx';
@@ -53,7 +54,7 @@ export const AREAS = {
       { ruta: 'zonas', nombre: 'Zonas', Icono: Map, Pagina: Zonas },
       { ruta: 'amarres', nombre: 'Amarres', Icono: Anchor, Pagina: Amarres },
       { ruta: 'empleados', nombre: 'Empleados', Icono: IdCard, Pagina: Empleados },
-      { ruta: 'asignaciones', nombre: 'Asignaciones', Icono: ArrowLeftRight, etapa: 5 },
+      { ruta: 'asignaciones', nombre: 'Asignaciones', Icono: ArrowLeftRight, Pagina: Asignaciones },
       { ruta: 'usuarios', nombre: 'Usuarios', Icono: CircleUserRound, Pagina: Usuarios },
     ],
   },

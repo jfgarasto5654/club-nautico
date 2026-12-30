@@ -33,7 +33,7 @@ export async function editar(req, res) {
 export async function quitar(req, res) {
   const empleado = await buscar(Empleado, req.params.id, NO_EXISTE);
   if (await AsignacionEmpleado.exists({ empleado })) {
-    throw new ErrorHttp(409, `${empleado.nombre} tiene zonas asignadas. Quitáselas primero.`);
+    throw new ErrorHttp(409, `${empleado.nombre} tiene zonas asignadas. Quitáselas primero desde Asignaciones.`);
   }
   await darDeBajaConCuenta(empleado, 'empleado');
   res.status(204).end();

@@ -33,7 +33,7 @@ export async function quitar(req, res) {
     throw new ErrorHttp(409, `La zona ${zona.letra} tiene amarres. Borralos primero.`);
   }
   if (await AsignacionEmpleado.exists({ zona })) {
-    throw new ErrorHttp(409, `La zona ${zona.letra} tiene empleados asignados. Quitalos primero.`);
+    throw new ErrorHttp(409, `La zona ${zona.letra} tiene empleados asignados. Quitalos primero desde Asignaciones.`);
   }
   await zona.deleteOne();
   res.status(204).end();

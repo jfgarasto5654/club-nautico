@@ -1,56 +1,14 @@
 import { useState } from 'react';
 import { api } from '../api.js';
+import { coincide } from '../formato.js';
 import { useDatos } from '../sesion/useDatos.js';
 import { Aviso } from './Avisos.jsx';
+import Buscador from './Buscador.jsx';
 import Confirmacion from './Confirmacion.jsx';
 import Dialogo from './Dialogo.jsx';
 import Formulario from './Formulario.jsx';
 import Pagina from './Pagina.jsx';
-
-// Para que "Nuñez" aparezca al buscar "nunez".
-const simplificar = (texto) =>
-  texto
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase();
-
-function Tabla({ columnas, filas, acciones }) {
-  return (
-    <table className="tabla">
-      <thead>
-        <tr>
-          {columnas.map(({ titulo }) => (
-            <th key={titulo} scope="col">
-              {titulo}
-            </th>
-          ))}
-          <th scope="col">
-            <span className="solo-lector">Acciones</span>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {filas.map((fila) => (
-          <tr key={fila._id} className={fila.activo === false ? 'de-baja' : undefined}>
-            {columnas.map(({ titulo, valor }, i) =>
-              i === 0 ? (
-                <th key={titulo} scope="row">
-                  {valor(fila)}
-                  {fila.activo === false && <span>De baja</span>}
-                </th>
-              ) : (
-                <td key={titulo} data-titulo={titulo}>
-                  {valor(fila)}
-                </td>
-              ),
-            )}
-            <td className="tabla-acciones">{acciones(fila)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
+import Tabla from './Tabla.jsx';
 
 function ClaveTemporal({ email, clave, alCerrar }) {
   return (
@@ -81,6 +39,7 @@ export default function Gestion({
   valoresDe = (fila) => fila,
   quitar,
   conClave = false,
+  children,
 }) {
   const { datos, error, recargar } = useDatos(ruta);
   const [busqueda, setBusqueda] = useState('');
@@ -136,10 +95,8 @@ export default function Gestion({
     setAbierto({ que: 'clave', email: abierto.fila.email, clave: claveTemporal });
   }
 
-  const buscado = simplificar(busqueda.trim());
   const filas = (datos ?? []).filter(
-    (fila) =>
-      (verBajas || fila.activo !== false) && simplificar(buscarEn(fila)).includes(buscado),
+    (fila) => (verBajas || fila.activo !== false) && coincide(buscarEn(fila), busqueda),
   );
   const hayBajas = datos?.some(({ activo }) => activo === false);
 
@@ -170,16 +127,9 @@ export default function Gestion({
   return (
     <Pagina titulo={titulo}>
       <section className="tarjeta">
+        {children}
         <div className="herramientas">
-          <label className="buscador">
-            <span className="solo-lector">Buscar</span>
-            <input
-              type="search"
-              placeholder="Buscar"
-              value={busqueda}
-              onChange={(evento) => setBusqueda(evento.target.value)}
-            />
-          </label>
+          <Buscador valor={busqueda} alCambiar={setBusqueda} />
           {hayBajas && (
             <label className="casilla">
               <input

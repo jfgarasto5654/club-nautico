@@ -6,8 +6,9 @@ export const elegir = (cuerpo, campos) =>
     campos.filter((campo) => cuerpo?.[campo] !== undefined).map((campo) => [campo, cuerpo[campo]]),
   );
 
-export async function buscar(Modelo, id, mensaje) {
-  const documento = await Modelo.findById(id);
+// session hace falta solo dentro de una transacción.
+export async function buscar(Modelo, id, mensaje, session = null) {
+  const documento = await Modelo.findById(id).session(session);
   if (!documento) throw new ErrorHttp(404, mensaje);
   return documento;
 }

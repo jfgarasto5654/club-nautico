@@ -343,6 +343,10 @@ p.tarjeta-datos {
   gap: 1.25rem;
 }
 
+.campos > .casilla {
+  grid-column: 1 / -1;
+}
+
 .campo {
   display: grid;
   gap: 0.35rem;
@@ -382,6 +386,7 @@ select {
 }
 
 .casilla input {
+  flex: none;
   width: 1.25rem;
   height: 1.25rem;
   accent-color: var(--azul);
@@ -406,6 +411,26 @@ select {
   color: var(--azul);
   background: none;
   cursor: pointer;
+}
+
+/* Varias casillas para marcar bajo un mismo título */
+
+.casillas {
+  gap: 0;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.casillas legend {
+  padding: 0 0 0.35rem;
+  font-weight: 600;
+}
+
+.casillas .casilla {
+  font-weight: 400;
 }
 
 /* Ventanas sobre la página */
@@ -451,6 +476,32 @@ select {
 }
 
 /* Listados de la administración */
+
+/* Vistas de una misma sección */
+
+.vistas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.vistas a {
+  margin-bottom: -1px;
+  padding: 0.6rem 0;
+  border-bottom: 4px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vistas a:not([aria-current]):hover {
+  border-bottom-color: var(--linea-campo);
+}
+
+.vistas [aria-current] {
+  border-bottom-color: var(--azul);
+  color: var(--texto);
+}
 
 .herramientas {
   display: flex;

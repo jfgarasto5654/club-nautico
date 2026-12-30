@@ -63,7 +63,8 @@ test('ninguna ruta de administración atiende a un socio', async () => {
   const socio = await crear('socios', SOCIO);
   const { claveTemporal } = await crear('usuarios', { email: 'ana@club.test', rol: 'socio', socio: socio._id });
   const { galleta } = await ingresar('ana@club.test', claveTemporal);
-  for (const recurso of ['socios', 'embarcaciones', 'zonas', 'amarres', 'empleados', 'usuarios']) {
+  const recursos = ['socios', 'embarcaciones', 'zonas', 'amarres', 'empleados', 'usuarios'];
+  for (const recurso of [...recursos, 'asignaciones-amarre', 'asignaciones-empleado']) {
     assert.equal((await pedir('GET', `/admin/${recurso}`, null, galleta)).estado, 403);
     assert.equal((await pedir('POST', `/admin/${recurso}`, {}, galleta)).estado, 403);
     assert.equal((await pedir('DELETE', `/admin/${recurso}/${socio._id}`, null, galleta)).estado, 403);
