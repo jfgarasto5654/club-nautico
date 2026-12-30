@@ -142,11 +142,6 @@ test('el socio ve sus barcos y amarres, y nada de los demás', async () => {
   );
   assert.ok(!JSON.stringify(cuerpo).includes(otro.id));
   assert.ok(!JSON.stringify(cuerpo).includes('Visita'));
-
-  const plano = await pedir('/socio/plano', { cookie: await sesionDe('socio@club.test') });
-  assert.deepEqual(plano.cuerpo, {
-    zonas: [{ letra: 'A', tipoBarco: 'velero', amarres: [1, 2, 3, 4] }],
-  });
 });
 
 test('una cuenta dada de baja pierde la sesión en el momento', async () => {

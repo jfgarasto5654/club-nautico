@@ -4,7 +4,6 @@ import Area from './components/Area.jsx';
 import CambiarClave from './pages/CambiarClave.jsx';
 import Ingreso from './pages/Ingreso.jsx';
 import NoEncontrada from './pages/NoEncontrada.jsx';
-import Pendiente from './pages/Pendiente.jsx';
 import Portada from './pages/Portada.jsx';
 import SesionProvider from './sesion/SesionProvider.jsx';
 
@@ -18,12 +17,11 @@ export default function App() {
           {Object.entries(AREAS).map(([rol, area]) => (
             <Route key={rol} path={area.ruta} element={<Area rol={rol} />}>
               <Route index element={<Navigate to={area.secciones[0].ruta} replace />} />
-              {area.secciones.map(({ ruta, nombre, Pagina, etapa }) => (
-                <Route
-                  key={ruta}
-                  path={ruta}
-                  element={Pagina ? <Pagina /> : <Pendiente nombre={nombre} etapa={etapa} />}
-                />
+              {area.secciones.map(({ ruta, Pagina, Detalle }) => (
+                <Route key={ruta} path={ruta}>
+                  <Route index element={<Pagina />} />
+                  {Detalle && <Route path=":id" element={<Detalle />} />}
+                </Route>
               ))}
               <Route path="clave" element={<CambiarClave />} />
             </Route>

@@ -25,5 +25,20 @@ GET http://localhost:4000/api/admin/asignaciones-empleado
 ### Perfil: solo socio. Como administrador tiene que responder 403
 GET http://localhost:4000/api/socio/perfil
 
+### Las demás consultas del socio: ingresá con ana@club.test
+GET http://localhost:4000/api/socio/embarcaciones
+
+###
+GET http://localhost:4000/api/socio/amarres
+
+###
+GET http://localhost:4000/api/socio/zonas
+
+### Consultas del empleado: ingresá con elena@club.test
+GET http://localhost:4000/api/empleado/zonas
+
+###
+GET http://localhost:4000/api/empleado/embarcaciones
+
 ### Salir
 POST http://localhost:4000/api/auth/logout

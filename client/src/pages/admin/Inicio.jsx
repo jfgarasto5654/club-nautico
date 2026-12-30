@@ -1,33 +1,22 @@
 import { Aviso } from '../../components/Avisos.jsx';
+import Datos from '../../components/Datos.jsx';
 import Pagina from '../../components/Pagina.jsx';
+import Tarjeta from '../../components/Tarjeta.jsx';
 import { useDatos } from '../../sesion/useDatos.js';
 
 const sumar = (zonas, campo) => zonas.reduce((total, zona) => total + zona[campo], 0);
 
 function Zona({ letra, tipoBarco, amarres, ocupados }) {
-  const datos = [
-    ['Libres', amarres - ocupados],
-    ['Ocupados', ocupados],
-    ['Amarres', amarres],
-  ];
   return (
-    <li className="tarjeta">
-      <div className="tarjeta-titulo">
-        <h2 className="inicial-mayuscula">{tipoBarco}</h2>
-        <p className="tarjeta-codigo">
-          <span className="solo-lector">Zona </span>
-          {letra}
-        </p>
-      </div>
-      <dl className="tarjeta-datos">
-        {datos.map(([nombre, valor]) => (
-          <div key={nombre}>
-            <dt>{nombre}</dt>
-            <dd>{valor}</dd>
-          </div>
-        ))}
-      </dl>
-    </li>
+    <Tarjeta titulo={tipoBarco} codigo={letra} queEs="Zona">
+      <Datos
+        filas={[
+          ['Libres', amarres - ocupados],
+          ['Ocupados', ocupados],
+          ['Amarres', amarres],
+        ]}
+      />
+    </Tarjeta>
   );
 }
 

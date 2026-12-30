@@ -1,5 +1,6 @@
 import { useDatos } from '../sesion/useDatos.js';
 import { Aviso } from './Avisos.jsx';
+import Datos from './Datos.jsx';
 import Pagina from './Pagina.jsx';
 
 // Muestra los datos de una persona. campos es una lista de [título, función que obtiene el valor].
@@ -17,14 +18,7 @@ export default function Ficha({ titulo, ruta, destacado, campos }) {
               <h2>{datos.nombre}</h2>
               <p className="tarjeta-codigo">{destacado(datos)}</p>
             </div>
-            <dl className="tarjeta-datos">
-              {campos.map(([nombre, obtener]) => (
-                <div key={nombre}>
-                  <dt>{nombre}</dt>
-                  <dd>{obtener(datos)}</dd>
-                </div>
-              ))}
-            </dl>
+            <Datos filas={campos.map(([nombre, obtener]) => [nombre, obtener(datos)])} />
             <p>Si algún dato cambió, avisale a la administración.</p>
           </>
         )}

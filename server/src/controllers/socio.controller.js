@@ -1,15 +1,18 @@
-import { Amarre, AsignacionAmarre, Embarcacion, Zona } from '../models/index.js';
+import { Amarre, AsignacionAmarre, Embarcacion } from '../models/index.js';
+import { zonasConOcupacion } from '../utils/ocupacion.js';
 
-const presentarAmarre = ({ numero, zona, lecturaAgua, lecturaLuz, mantenimiento }) => ({
-  codigo: `${zona.letra}-${numero}`,
+const codigo = ({ zona, numero }) => `${zona.letra}-${numero}`;
+
+const presentarAmarre = (amarre) => ({
+  codigo: codigo(amarre),
   zona: {
-    tipoBarco: zona.tipoBarco,
-    profundidad: zona.profundidad,
-    anchoAmarres: zona.anchoAmarres,
+    tipoBarco: amarre.zona.tipoBarco,
+    profundidad: amarre.zona.profundidad,
+    anchoAmarres: amarre.zona.anchoAmarres,
   },
-  lecturaAgua,
-  lecturaLuz,
-  mantenimiento,
+  lecturaAgua: amarre.lecturaAgua,
+  lecturaLuz: amarre.lecturaLuz,
+  mantenimiento: amarre.mantenimiento,
 });
 
 // Los datos del socio, sus barcos con el amarre que ocupan y los amarres que compró.
@@ -59,17 +62,64 @@ export async function verPerfil(req, res) {
   });
 }
 
-// Solo la estructura del club: qué amarres hay en cada zona, sin decir de quién son ni si están ocupados.
-export async function verPlano(req, res) {
-  const [zonas, amarres] = await Promise.all([
-    Zona.find().sort('letra'),
-    Amarre.find().select('numero zona').sort('numero'),
-  ]);
-  res.json({
-    zonas: zonas.map(({ _id, letra, tipoBarco }) => ({
-      letra,
-      tipoBarco,
-      amarres: amarres.filter(({ zona }) => _id.equals(zona)).map(({ numero }) => numero),
-    })),
-  });
+// Los barcos del socio con el amarre que ocupan y los que ocuparon antes.
+export async function verEmbarcaciones(req, res) {
+  const barcos = await Embarcacion.find({ socio: req.usuario.socio, activo: true }).sort('nombre');
+  const asignaciones = await AsignacionAmarre.find({ embarcacion: { $in: barcos } })
+    .sort('-fechaAsignacion -_id')
+    .populate({ path: 'amarre', populate: 'zona' });
+
+  res.json(
+    barcos.map(({ id, nombre, matricula, tipo, eslora, manga, calado }) => {
+      const suyas = asignaciones.filter(({ embarcacion }) => embarcacion.equals(id));
+      const actual = suyas.find(({ activa }) => activa);
+      return {
+        id,
+        nombre,
+        matricula,
+        tipo,
+        eslora,
+        manga,
+        calado,
+        amarre: actual ? { codigo: codigo(actual.amarre), desde: actual.fechaAsignacion } : null,
+        anteriores: suyas
+          .filter(({ activa }) => !activa)
+          .map((a) => ({
+            _id: a._id,
+            codigo: codigo(a.amarre),
+            desde: a.fechaAsignacion,
+            hasta: a.fechaFin,
+          })),
+      };
+    }),
+  );
+}
+
+// Los amarres que compró el socio. Si lo ocupa un barco de otra persona, no se informa cuál.
+export async function verAmarres(req, res) {
+  const { socio } = req.usuario;
+  const amarres = await Amarre.find({ propietario: socio }).populate('zona');
+  const asignaciones = await AsignacionAmarre.find({
+    amarre: { $in: amarres },
+    activa: true,
+  }).populate('embarcacion', 'nombre socio');
+
+  res.json(
+    amarres
+      .sort((a, b) => a.zona.letra.localeCompare(b.zona.letra) || a.numero - b.numero)
+      .map((amarre) => {
+        const barco = asignaciones.find((a) => a.amarre.equals(amarre._id))?.embarcacion;
+        return {
+          ...presentarAmarre(amarre),
+          fechaCompra: amarre.fechaCompra,
+          ocupado: Boolean(barco),
+          barcoPropio: barco && socio._id.equals(barco.socio) ? barco.nombre : null,
+        };
+      }),
+  );
+}
+
+// Las zonas del club con sus totales, sin decir quién ocupa cada amarre.
+export async function verZonas(req, res) {
+  res.json(await zonasConOcupacion());
 }

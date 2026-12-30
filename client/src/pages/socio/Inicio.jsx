@@ -1,10 +1,12 @@
 import { Aviso } from '../../components/Avisos.jsx';
+import Datos from '../../components/Datos.jsx';
 import Pagina from '../../components/Pagina.jsx';
-import { formatoFecha, formatoMetros, formatoNumero } from '../../formato.js';
+import Tarjeta from '../../components/Tarjeta.jsx';
+import { formatoFecha, formatoMetros } from '../../formato.js';
 import { useDatos } from '../../sesion/useDatos.js';
-import { armarPuestos } from './puestos.js';
+import { armarPuestos, lecturasDe } from './puestos.js';
 
-function Datos({ amarre, barco }) {
+function Lecturas({ amarre, barco }) {
   if (!amarre) {
     return (
       <p className="tarjeta-datos">
@@ -13,21 +15,7 @@ function Datos({ amarre, barco }) {
       </p>
     );
   }
-  const datos = [
-    ['Agua', formatoNumero(amarre.lecturaAgua)],
-    ['Luz', formatoNumero(amarre.lecturaLuz)],
-    ['Mantenimiento', amarre.mantenimiento ? 'Contratado' : 'No contratado'],
-  ];
-  return (
-    <dl className="tarjeta-datos">
-      {datos.map(([nombre, valor]) => (
-        <div key={nombre}>
-          <dt>{nombre}</dt>
-          <dd>{valor}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+  return <Datos filas={lecturasDe(amarre)} />;
 }
 
 function Detalles({ amarre, barco }) {
@@ -47,37 +35,8 @@ function Detalles({ amarre, barco }) {
   return (
     <details className="detalles">
       <summary>Ver detalles</summary>
-      <dl>
-        {filas.map(([nombre, valor]) => (
-          <div key={nombre}>
-            <dt>{nombre}</dt>
-            <dd>{valor}</dd>
-          </div>
-        ))}
-      </dl>
+      <Datos filas={filas} chicos />
     </details>
-  );
-}
-
-function Puesto({ puesto }) {
-  return (
-    <li className="tarjeta">
-      <div className="tarjeta-titulo">
-        <h2>{puesto.nombre}</h2>
-        {puesto.codigo ? (
-          <p className="tarjeta-codigo">
-            <span className="solo-lector">Amarre </span>
-            {puesto.codigo}
-          </p>
-        ) : (
-          <p className="tarjeta-falta">Sin amarre</p>
-        )}
-      </div>
-      <div>
-        <Datos {...puesto} />
-        <Detalles {...puesto} />
-      </div>
-    </li>
   );
 }
 
@@ -94,7 +53,10 @@ function Listado({ datos }) {
   return (
     <ul className="tarjetas">
       {puestos.map((puesto) => (
-        <Puesto key={puesto.id} puesto={puesto} />
+        <Tarjeta key={puesto.id} titulo={puesto.nombre} codigo={puesto.codigo}>
+          <Lecturas {...puesto} />
+          <Detalles {...puesto} />
+        </Tarjeta>
       ))}
     </ul>
   );
